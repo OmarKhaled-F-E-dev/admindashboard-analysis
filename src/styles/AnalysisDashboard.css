@@ -1,0 +1,145 @@
+.analysis-dashboard {
+  padding: 2rem;
+}
+
+.analysis-dashboard h2 {
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+  color: #333;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stat-card.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  margin-right: 1rem;
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-content h3 {
+  font-size: 1rem;
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Card color variations */
+.stat-card.blue {
+  background: linear-gradient(135deg, #2a2a72 0%, #009ffd 100%);
+}
+
+.stat-card.green {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.stat-card.purple {
+  background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
+}
+
+.stat-card.orange {
+  background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+}
+
+.stat-card.red {
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+}
+
+.stat-card.teal {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.stat-card.blue,
+.stat-card.green,
+.stat-card.purple,
+.stat-card.orange,
+.stat-card.red,
+.stat-card.teal {
+  color: white;
+}
+
+.stat-card.blue .stat-content h3,
+.stat-card.green .stat-content h3,
+.stat-card.purple .stat-content h3,
+.stat-card.orange .stat-content h3,
+.stat-card.red .stat-content h3,
+.stat-card.teal .stat-content h3 {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.stat-card.blue .stat-value,
+.stat-card.green .stat-value,
+.stat-card.purple .stat-value,
+.stat-card.orange .stat-value,
+.stat-card.red .stat-value,
+.stat-card.teal .stat-value {
+  color: white;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .analysis-dashboard {
+    padding: 1rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

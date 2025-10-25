@@ -1,0 +1,365 @@
+.admin-dashboard {
+  padding: 1.5rem 2rem;
+  width: 100%;
+  max-width: 100vw;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8edf2 100%);
+  position: relative;
+  overflow-x: hidden;
+  box-sizing: border-box;
+
+}
+
+.dashboard-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center !important;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.dashboard-header h2 {
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+  color: #333;
+}
+
+.add-product-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.add-product-btn:hover {
+  background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.refresh-btn {
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.refresh-btn:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.add-product-btn:active,
+.refresh-btn:active {
+  transform: translateY(0);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.no-products {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 16px;
+  border: 2px dashed #d0d7de;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.no-products p {
+  color: #6e7781;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Floating Add Button */
+.floating-add-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  font-size: 2.2rem;
+  font-weight: 300;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  /* Ensure it's always visible on top */
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.floating-add-btn:hover {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
+  background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+}
+
+.floating-add-btn:active {
+  transform: scale(0.95);
+}
+
+/* Show floating button on tablets and mobile */
+@media (max-width: 1024px) {
+  .floating-add-btn {
+    display: flex !important;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-dashboard {
+    padding: 1rem;
+    padding-bottom: 5rem;
+    width: 100vw;
+    max-width: 100vw;
+    overflow-x: hidden;
+    /* Space for floating button */
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .dashboard-header h2 {
+    margin-bottom: 0;
+    font-size: 1.5rem;
+  }
+
+  .dashboard-actions {
+    margin-bottom: 1rem;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Hide desktop buttons on mobile */
+  .desktop-only {
+    display: none;
+  }
+
+  /* Show floating button on mobile */
+  .floating-add-btn {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-dashboard {
+    padding: 0.75rem;
+    padding-bottom: 4.5rem;
+    width: 100vw;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .dashboard-header {
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .dashboard-header h2 {
+    margin-bottom: 0.50rem;
+    margin-top: 0.25rem;
+    font-size: 1.75rem;
+  }
+
+  .floating-add-btn {
+    width: 56px;
+    height: 56px;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    font-size: 1.8rem;
+  }
+
+  .products-grid {
+    gap: 1rem;
+    padding: 0;
+    width: 100%;
+  }
+}
+
+/* === Modal Styles === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 0;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  position: relative;
+  animation: scaleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Ensure close button stays inside */
+  isolation: isolate;
+}
+
+.modal-content>h2 {
+  color: #1a202c;
+  font-size: 1.75rem;
+  margin: 0;
+  padding: 2rem 2.5rem 1.5rem;
+  font-weight: 700;
+  border-bottom: 1px solid #e8edf2;
+  flex-shrink: 0;
+}
+
+.modal-content>.product-form,
+.modal-content>form {
+  overflow-y: auto;
+  padding: 1.5rem 2.5rem;
+  flex: 1;
+}
+
+.modal-content>.btn,
+.modal-content>button:not(.modal-close-btn) {
+  margin: 0 2.5rem 2rem;
+  flex-shrink: 0;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: #e8edf2;
+  color: #6e7781;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.modal-close-btn:hover {
+  background: #f5576c;
+  color: white;
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 2px 8px rgba(245, 87, 108, 0.3);
+}
+
+/* Custom scrollbar for modal */
+.modal-content>.product-form::-webkit-scrollbar,
+.modal-content>form::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content>.product-form::-webkit-scrollbar-track,
+.modal-content>form::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.modal-content>.product-form::-webkit-scrollbar-thumb,
+.modal-content>form::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 10px;
+}
+
+.modal-content>.product-form::-webkit-scrollbar-thumb:hover,
+.modal-content>form::-webkit-scrollbar-thumb:hover {
+  background: #5568d3;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
